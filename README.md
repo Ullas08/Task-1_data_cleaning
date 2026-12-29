@@ -36,6 +36,15 @@ The recorded output contains **8,797 rows and 12 columns**. Ten fewer rows than 
 | --- | --- |
 | ![Before cleaning](before_cleaning.png) | ![After cleaning](after_cleaning.png) |
 
+### Local reproducibility check (29 December 2026)
+Executed `python Task_1.py` against the committed input CSV using Python 3.12 and pandas 2.2.3 in an isolated local copy. The newly generated CSV matched the committed cleaned CSV exactly when parsed as a DataFrame:
+- Input: 8,807 rows × 12 columns.
+- Output: 8,797 rows × 12 columns.
+- Duplicate output rows: 0.
+- Remaining missing values: 4 ratings and 3 durations; all other columns have zero missing values.
+
+No original CSV or output artifact was modified in the repository.
+
 ## 7. Limitations and next steps
 - Country-mode imputation can introduce bias; consider retaining an explicit unknown category for analyses involving geography.
 - Remaining rating and duration values are missing and should be handled based on the downstream analysis.
@@ -50,4 +59,4 @@ The recorded output contains **8,797 rows and 12 columns**. Ten fewer rows than 
 | `before_cleaning.png`, `after_cleaning.png` | Recorded preprocessing output |
 
 ## 9. Context
-This repository documents a data-cleaning task completed as part of data analytics practice. The results above are recorded outputs, not a new execution of the script.
+This repository documents a data-cleaning task completed as part of data analytics practice. The original recorded outputs were independently reproduced in the local check described above.
