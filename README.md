@@ -49,7 +49,7 @@ The recorded output contains **8,797 rows and 12 columns**. Ten fewer rows than 
 ### Original output screenshots
 | Before cleaning | After cleaning |
 | --- | --- |
-| ![Before cleaning](before_cleaning.png) | ![After cleaning](after_cleaning.png) |
+| <img src="before_cleaning.png" alt="Original dataset inspection" width="400"> | <img src="after_cleaning.png" alt="Cleaned dataset inspection" width="400"> |
 
 ### Local reproducibility check (29 December 2026)
 Executed `python Task_1.py` against the committed input CSV using Python 3.12 and pandas 2.2.3 in an isolated local copy. The newly generated CSV matched the committed cleaned CSV exactly when parsed as a DataFrame:
