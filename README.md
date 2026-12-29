@@ -1,5 +1,9 @@
 # Netflix Dataset Cleaning and Preprocessing
 
+> Reproducible dataset preparation | Python · pandas · CSV
+
+**Verified evidence:** 8,807 input rows → 8,797 cleaned rows; zero duplicate output rows. Reproduced the committed CSV exactly when parsed.
+
 ## 1. Problem statement
 Raw datasets often contain missing values, inconsistent formats and duplicate records that can reduce the reliability of downstream analysis. This project prepares the Netflix Movies and TV Shows dataset for exploratory analysis and visualization.
 
@@ -12,6 +16,17 @@ The source CSV, `netflix_titles.csv`, contains 8,807 records and 12 columns, inc
 3. Remove records with missing dates and check for duplicate rows.
 4. Standardize column names, convert dates to datetime and ensure release years are integers.
 5. Normalize title-type and country text values and export the cleaned dataset.
+
+### Project workflow
+
+```mermaid
+flowchart LR
+    A["Raw Netflix CSV"] --> B["Inspect types and missing values"]
+    B --> C["Impute and filter rows"]
+    C --> D["Remove duplicates"]
+    D --> E["Normalize dates and text"]
+    E --> F["Export cleaned CSV"]
+```
 
 ## 4. Tools and technologies
 - Python
