@@ -1,35 +1,53 @@
-📊 Task 1 – Data Cleaning & Preprocessing
+# Netflix Dataset Cleaning and Preprocessing
 
-🏢 Internship Task: This project is part of my Data Analyst Internship. The objective was to clean and preprocess a raw dataset to make it analysis-ready.
+## 1. Problem statement
+Raw datasets often contain missing values, inconsistent formats and duplicate records that can reduce the reliability of downstream analysis. This project prepares the Netflix Movies and TV Shows dataset for exploratory analysis and visualization.
 
-📁 Dataset Used: Netflix Movies and TV Shows Dataset: Total records: 8807, Total columns: 12
+## 2. Dataset and objective
+The source CSV, `netflix_titles.csv`, contains 8,807 records and 12 columns, including title, type, director, cast, country, date added, release year, rating, duration, genres and description. The objective is to produce a consistent, analysis-ready CSV while documenting the cleaning decisions.
 
-The dataset contains information about Netflix titles including: Show ID, Type (Movie/TV Show), Title, Director, Cast, Country, Date Added, Release Year, Rating, Duration, Genre (listed_in), Description
+## 3. Methodology
+1. Inspect data types, missing values and duplicate records.
+2. Replace missing directors and cast entries with explicit placeholders; impute missing country values using the mode.
+3. Remove records with missing dates and check for duplicate rows.
+4. Standardize column names, convert dates to datetime and ensure release years are integers.
+5. Normalize title-type and country text values and export the cleaned dataset.
 
-🎯 Objective: To perform real-world data cleaning by: Identifying missing values, Handling null entries, Removing duplicates, Converting incorrect data types, Standardizing dataset structure
+## 4. Tools and technologies
+- Python
+- pandas
+- CSV data processing
 
-🧹 Data Cleaning Steps Performed:
+## 5. Implementation and reproducibility
+From the repository root, install pandas and run:
 
-1️⃣ Handling Missing Values: Filled missing director values with "Unknown", Filled missing cast values with "Not Available", Filled missing country using mode value, Converted date_added column to datetime format, Remaining minimal missing values in rating (4) and duration (3) were retained as they were insignificant
+```bash
+python -m pip install pandas
+python Task_1.py
+```
 
-2️⃣ Removing Duplicates: Checked for duplicate rows, Removed duplicates using drop_duplicates(), Final duplicate count: 0
+Input: `netflix_titles.csv`. Output: `cleaned_netflix_dataset.csv`.
 
-3️⃣ Data Type Conversion: Converted date_added from object → datetime64[ns], Ensured release_year is integer type
+## 6. Results
+The recorded output contains **8,797 rows and 12 columns**. Ten fewer rows than the original dataset remain after preprocessing; the script drops records with missing dates and checks duplicates. The original report records zero duplicate rows removed. The saved output screenshot shows four missing ratings and three missing durations.
 
-4️⃣ Final Dataset Summary:
+### Original output screenshots
+| Before cleaning | After cleaning |
+| --- | --- |
+| ![Before cleaning](before_cleaning.png) | ![After cleaning](after_cleaning.png) |
 
-Metric	Value
-Initial Records	8807
-Final Records	8797
-Duplicate Rows Removed	0
-Cleaned Date Format	Yes
-Major Missing Values Handled	Yes
-🛠 Tools Used: Python, Pandas, VS Code
+## 7. Limitations and next steps
+- Country-mode imputation can introduce bias; consider retaining an explicit unknown category for analyses involving geography.
+- Remaining rating and duration values are missing and should be handled based on the downstream analysis.
+- A reproducible dependency environment and automated validation checks would improve reliability.
 
-📌 Key Learnings: Handling real-world missing data, Fixing inconsistent date formats, Avoiding chained assignment warnings, Writing cleaner and safer Pandas code, Making datasets analysis-ready
+## 8. Repository contents
+| File | Purpose |
+| --- | --- |
+| `Task_1.py` | Preprocessing script |
+| `netflix_titles.csv` | Original dataset |
+| `cleaned_netflix_dataset.csv` | Cleaned dataset |
+| `before_cleaning.png`, `after_cleaning.png` | Recorded preprocessing output |
 
-🚀 Outcome: The dataset is now clean, structured, and ready for further analysis or visualization.
-
-📂 Files Included: Task_1.py – Python script for cleaning, cleaned_netflix_dataset.csv – Final cleaned dataset, Screenshots of execution output
-
-👨‍💻 Author Ullas T
+## 9. Context
+This repository documents a data-cleaning task completed as part of data analytics practice. The results above are recorded outputs, not a new execution of the script.
